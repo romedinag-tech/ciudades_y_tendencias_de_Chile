@@ -1,0 +1,6 @@
+
+# código e insumos que el sitio no lee (siguen en disco; 2026-11-12)
+tendencias/build_piramide.py
+data/uf_diaria.parquet
+tendencias/data/ine_comuna_2017.parquet
+tendencias/data/ine_nacional.parquet
