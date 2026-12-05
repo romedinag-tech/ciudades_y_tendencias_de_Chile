@@ -173,7 +173,7 @@ function titleCase(s){return (s||"").toLowerCase().replace(/(^|[\s\-\/])([a-zá�
    CARGA INICIAL
    ================================================================= */
 Promise.all([
- getJSON("data/kpis_comunas.json?v=18"),
+ getJSON("data/kpis_comunas.json?v=19"),
  getJSON("data/metro_areas.json"),
  getJSON("data/comunas.geojson?v=3"),
  getJSON("data/zonas_index.json?v=2").catch(()=>({slugs:[]})),
@@ -987,7 +987,7 @@ function ecoSeries(){const s=S.sel;if(!s||!S.eco)return null;
  const av=sum("avaluo_mm"),ct=sum("contrib_mm"),np=sum("npred"),pj=ecoProj(av,t);
  return {t,avaluo:av,contrib:ct,npred:np,proj_t:pj.pt,proj:pj.pv,members:recs.map(r=>r.cut)};}
 function renderEconomia(){
- if(!ecoLoaded){getJSON("data/economia/comunas.json?v=7").then(d=>{S.eco={};(d.comunas||[]).forEach(c=>S.eco[c.cut]=c);S.ecoMeta=d.meta;ecoLoaded=true;drawEco();})
+ if(!ecoLoaded){getJSON("data/economia/comunas.json?v=8").then(d=>{S.eco={};(d.comunas||[]).forEach(c=>S.eco[c.cut]=c);S.ecoMeta=d.meta;ecoLoaded=true;drawEco();})
    .catch(()=>{document.getElementById("eco-kpis").innerHTML='<div class="note">Serie económica no disponible.</div>';});return;}
  drawEco();}
 function drawEco(){const d=ecoSeries();
@@ -1051,7 +1051,7 @@ function drawEcoMap(slug){const box=document.getElementById("eco-mapbox");
  if(!slug){box.style.display="none";return;}
  S.ecoZcache=S.ecoZcache||{};
  const geoP=S.zonasCache[slug]?Promise.resolve(S.zonasCache[slug]):getJSON("data/zonas/"+slug+".geojson?v=11").then(g=>{S.zonasCache[slug]=g.features;return g.features;});
- const ecoP=S.ecoZcache[slug]?Promise.resolve(S.ecoZcache[slug]):getJSON("data/economia/zonas/"+slug+".json?v=7").then(d=>{S.ecoZcache[slug]=d;return d;});
+ const ecoP=S.ecoZcache[slug]?Promise.resolve(S.ecoZcache[slug]):getJSON("data/economia/zonas/"+slug+".json?v=8").then(d=>{S.ecoZcache[slug]=d;return d;});
  Promise.all([geoP,ecoP]).then(([gf,d])=>{
   const feats=gf.map(f=>{const za=String(f.properties.zona);
     return {type:"Feature",geometry:f.geometry,properties:{zona:za,comuna:f.properties.comuna,
@@ -1107,7 +1107,7 @@ function mvWireSex(){if(mvWired)return;mvWired=true;
    document.querySelectorAll("#mv-sex button").forEach(x=>x.classList.toggle("on",x===b));mvDraw();});}
 function renderMovilidad(){const s=S.sel;if(!s)return;
  document.getElementById("mv-title").firstChild.textContent="Movilidad: viajes al trabajo — "+s.name;
- if(!S.mvSexo){getJSON("data/movilidad/sexo.json").then(d=>{S.mvSexo=d;
+ if(!S.mvSexo){getJSON("data/movilidad/sexo.json?v=2").then(d=>{S.mvSexo=d;
    S.mvSexNat={t:mvSumSex(S.kpis,"t"),h:mvSumSex(S.kpis,"h"),m:mvSumSex(S.kpis,"m")};
    mvWireSex();mvDraw();}).catch(()=>{document.getElementById("mv-kpis").innerHTML='<div class="note">Datos de movilidad no disponibles.</div>';});return;}
  mvDraw();}
